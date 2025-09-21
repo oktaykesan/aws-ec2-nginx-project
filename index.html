@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather & Clock</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: #f0f8ff;
+        }
+        #weather, #clock {
+            margin: 20px 0;
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to My AWS EC2 + Nginx Project</h1>
+
+    <div id="clock">Loading time...</div>
+    <div id="weather">Loading weather...</div>
+
+    <script>
+        // Saat göstergesi
+        function updateClock() {
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2,'0');
+            const minutes = now.getMinutes().toString().padStart(2,'0');
+            const seconds = now.getSeconds().toString().padStart(2,'0');
+            document.getElementById('clock').textContent = `Current Time: ${hours}:${minutes}:${seconds}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Hava durumu göstergesi (OpenWeatherMap API kullanılıyor)
+        const apiKey = 'YOUR_OPENWEATHERMAP_API_KEY'; // Buraya kendi API anahtarını koy
+        const city = 'Ankara,TR'; // İstersen başka şehir seçebilirsin
+
+        async function getWeather() {
+            try {
+                const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`);
+                const data = await response.json();
+                const description = data.weather[0].description;
+                const temp = data.main.temp;
+                document.getElementById('weather').textContent = `Weather in ${city}: ${description}, ${temp}°C`;
+            } catch (err) {
+                document.getElementById('weather').textContent = 'Unable to load weather.';
+                console.error(err);
+            }
+        }
+
+        getWeather();
+    </script>
+</body>
+</html>
