@@ -24,13 +24,13 @@ This project demonstrates deploying a **dynamic HTML page** (showing time and we
 
 ---
 
-## 3️ .gitignore
+### .gitignore
 
-text
-*.pem
-*.log
----
-    Project Goals
+- text
+- pem
+- log
+  
+   ### Project Goals
 
 - Learn how to set up and configure Nginx on an AWS EC2 instance
 
@@ -46,7 +46,7 @@ text
 
 - Serves as a reference for future cloud and web server projects
 
-Author
+### Author
 
 Oktay Keşan Aspiring Cloud Engineer 
 
